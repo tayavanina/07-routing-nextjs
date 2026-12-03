@@ -11,11 +11,13 @@ interface fetchNotesProps {
   // search?: string;
   page: number;
   search: string;
+  tag?: string;
 }
 
 export const fetchNotes = async ({
   page,
   search,
+  tag,
 }: fetchNotesProps): Promise<FetchNotesResponse> => {
   const request = await axios.get<FetchNotesResponse>(
     "https://notehub-public.goit.study/api/notes",
@@ -24,6 +26,7 @@ export const fetchNotes = async ({
         page: page,
         perPage: 12,
         search: search,
+        tag: tag,
       },
       headers: {
         Authorization: `Bearer ${myKey}`,

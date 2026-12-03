@@ -22,15 +22,17 @@ export const metadata: Metadata = {
 
 type Props = {
   children: React.ReactNode;
+  modal: React.ReactNode;
 };
 
-export default function RootLayout({ children }: Props) {
+export default function RootLayout({ children, modal }: Props) {
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
       <body>
         <TanStackProvider>
           <Header />
           {children}
+          {modal}
           <Footer />
         </TanStackProvider>
       </body>

@@ -14,15 +14,17 @@ import { useDebouncedCallback } from "use-debounce";
 import toast, { Toaster } from "react-hot-toast";
 // import ErrorMessage from "../ErrorMessage/ErrorMessage";
 // import { useState } from "react";
-function NotesClient() {
+interface NotesClientProps {
+  tag?: string;
+}
+
+function NotesClient({ tag }: NotesClientProps) {
   const [page, setPage] = useState<number>(1);
   const [search, setSearch] = useState<string>("");
-
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
-  // const [title, setTitle] = useState<string>("");
   const { data, isLoading, isError, isSuccess } = useQuery({
-    queryKey: ["notes", page, search],
-    queryFn: () => fetchNotes({ page, search }),
+    queryKey: ["notes", page, search, tag],
+    queryFn: () => fetchNotes({ page, search, tag }),
     placeholderData: keepPreviousData,
     enabled: search != null,
     refetchOnMount: false,
